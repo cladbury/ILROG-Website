@@ -11,14 +11,16 @@ const ongoing = pick(studies.open);
 const completed = pick(studies.completed);
 ---
 <Base title="ILROG-NEXT Research" current="research" description="Research projects led by the ILROG-NEXT working groups.">
-  <PageHead title="ILROG-NEXT Research" intro="Projects led by the ILROG-NEXT early-career working groups." crumb={{ href: '/ilrog-next/', label: 'ILROG-NEXT' }} />
+  <PageHead title="ILROG-NEXT Research" intro="Projects led by the ILROG-NEXT early-career working groups." crumb={{ href: '/ilrog-next/', label: 'ILROG-NEXT' }}>
+    <p class="propose"><a class="btn nx-btn" href={nx.proposalUrl} target="_blank" rel="noopener">Submit a project proposal</a></p>
+  </PageHead>
   <section class="section">
     <div class="wrap">
       {ongoing.length > 0 && <h2 class="sec-h">Ongoing projects</h2>}
       {ongoing.length > 0 && <div class="list">{ongoing.map((t) => <ResearchItem item={t} />)}</div>}
       {completed.length > 0 && <h2 class="sec-h">Completed projects</h2>}
       {completed.length > 0 && <div class="list">{completed.map((t) => <ResearchItem item={t} />)}</div>}
-      <p class="more">To propose a project, contact the co-leaders of the relevant <a href="/ilrog-next/working-groups/">working group</a>.</p>
+      <p class="more">To propose a project, use the <a href={nx.proposalUrl} target="_blank" rel="noopener">project proposal form</a>, or contact the co-leaders of the relevant <a href="/ilrog-next/working-groups/">working group</a>.</p>
     </div>
   </section>
 </Base>
@@ -28,4 +30,5 @@ const completed = pick(studies.completed);
   .list { border-top: 2px solid var(--ink); }
   .list + .sec-h { margin-top: 4rem; }
   .more { margin-top: 2rem; color: var(--steel); }
+  .propose { margin: 1.5rem 0 0; }
 </style>
